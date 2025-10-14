@@ -1,8 +1,8 @@
-import { Suspense } from 'react';
+﻿import { Suspense } from 'react';
 import ClientPage from './ClientPage';
-import ArticleListSkeleton from '@/components/ArticleList.Skeleton';
+import { ArticleListSkeleton } from '@/features/blog';
 import styles from '@/styles/page/blog.module.css';
-import { BLOG_LIMIT } from '@/lib/constants';
+import { BLOG_LIMIT } from '@/features/blog/constants';
 
 export const dynamic = 'force-dynamic';
 
@@ -45,3 +45,6 @@ export default function Blog() {
     </Suspense>
   );
 }
+
+
+

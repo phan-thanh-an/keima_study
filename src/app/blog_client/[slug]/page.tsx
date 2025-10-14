@@ -1,34 +1,35 @@
-import Image from "next/image";
+﻿import Image from "next/image";
 import serverClient from '@/lib/serverClient';
-import ArticleList from '@/components/ArticleList';
+import { ArticleList } from '@/features/blog';
+import type { Article, ArticleResponse } from '@/features/blog/types';
 import '@/styles/component/articleDetail.css';
 
 type Params = { slug: string };
 
 export const revalidate = 3600;
 
-export default async function ArticleDetail({ params, }: { params: Promise<Params>; }) {
+export default async function ArticleDetail({ params }: { params: Promise<Params> }) {
   const { slug } = await params;
 
-  let article: IArticle | null = null;
+  let article: Article | null = null;
   try {
-    const res = await serverClient.get<IArticleResponse>(
-      `/blog?filters=${encodeURIComponent(`slug[equals]${slug}`)}&limit=1`
+    const res = await serverClient.get<ArticleResponse>(
+      `/blog?filters=${encodeURIComponent(`slug[equals]${slug}`)}&limit=1`,
     );
     article = res.data.contents?.[0] ?? null;
   } catch {}
 
   if (!article) {
     try {
-      const byId = await serverClient.get<IArticle>(`/blog/${slug}`);
-      article = (byId.data as IArticle) ?? null;
+      const byId = await serverClient.get<Article>(`/blog/${slug}`);
+      article = (byId.data as Article) ?? null;
     } catch {}
   }
 
   if (!article) return;
 
   const RELATED_LIMIT = 4;
-  const relatedFields = ['id','slug','title','eyecatch','category','publishedAt'].join(',');
+  const relatedFields = ['id', 'slug', 'title', 'eyecatch', 'category', 'publishedAt'].join(',');
 
   let relatedUrl = '';
   if (article.category?.id) {
@@ -39,7 +40,7 @@ export default async function ArticleDetail({ params, }: { params: Promise<Param
     relatedUrl = `/blog?filters=${encodeURIComponent(filters)}&fields=${relatedFields}&orders=-publishedAt&limit=${RELATED_LIMIT}`;
   }
 
-  const relatedRes = await serverClient.get<IArticleResponse>(relatedUrl);
+  const relatedRes = await serverClient.get<ArticleResponse>(relatedUrl);
   const related = relatedRes.data.contents;
 
   const formattedDate = article.publishedAt
@@ -92,4 +93,3 @@ export default async function ArticleDetail({ params, }: { params: Promise<Param
     </main>
   );
 }
-

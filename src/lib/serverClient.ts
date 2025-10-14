@@ -10,4 +10,3 @@ const serverClient = axios.create({
 });
 
 export default serverClient;
-

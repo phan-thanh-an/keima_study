@@ -1,5 +1,6 @@
-import Image from "next/image";
-import ArticleList from '@/components/ArticleList';
+﻿import Image from "next/image";
+import { ArticleList } from '@/features/blog';
+import type { Article, ArticleResponse } from '@/features/blog/types';
 import '@/styles/component/articleDetail.css';
 import { notFound } from 'next/navigation';
 import serverClient from '@/lib/serverClient';
@@ -8,43 +9,39 @@ type Params = { slug: string };
 
 export const revalidate = 3600;
 
-export default async function ArticleDetail({ params, }: { params: Promise<Params>; }) {
+export default async function ArticleDetail({ params }: { params: Promise<Params> }) {
   const { slug } = await params;
 
-  // Try by slug first
-  let article: IArticle | null = null;
+  let article: Article | null = null;
   try {
-    const res = await serverClient.get<IArticleResponse>(
-      `/blog?filters=${encodeURIComponent(`slug[equals]${slug}`)}&limit=1`
+    const res = await serverClient.get<ArticleResponse>(
+      `/blog?filters=${encodeURIComponent(`slug[equals]${slug}`)}&limit=1`,
     );
     article = res.data.contents?.[0] ?? null;
   } catch {}
 
-  // Fallback: try by content ID
   if (!article) {
     try {
-      const byId = await serverClient.get<IArticle>(`/blog/${slug}`);
-      article = (byId.data as IArticle) ?? null;
+      const byId = await serverClient.get<Article>(`/blog/${slug}`);
+      article = (byId.data as Article) ?? null;
     } catch {}
   }
 
   if (!article) notFound();
 
   const RELATED_LIMIT = 4;
-  const relatedFields = ['id','slug','title','eyecatch','category','publishedAt'].join(',');
+  const relatedFields = ['id', 'slug', 'title', 'eyecatch', 'category', 'publishedAt'].join(',');
 
   let relatedUrl = '';
   if (article.category?.id) {
     const filters = `category[equals]${article.category.id}[and]id[not_equals]${article.id}`;
-    relatedUrl =
-      `/blog?filters=${encodeURIComponent(filters)}&fields=${relatedFields}&orders=-publishedAt&limit=${RELATED_LIMIT}`;
+    relatedUrl = `/blog?filters=${encodeURIComponent(filters)}&fields=${relatedFields}&orders=-publishedAt&limit=${RELATED_LIMIT}`;
   } else {
     const filters = `id[not_equals]${article.id}`;
-    relatedUrl =
-      `/blog?filters=${encodeURIComponent(filters)}&fields=${relatedFields}&orders=-publishedAt&limit=${RELATED_LIMIT}`;
+    relatedUrl = `/blog?filters=${encodeURIComponent(filters)}&fields=${relatedFields}&orders=-publishedAt&limit=${RELATED_LIMIT}`;
   }
 
-  const relatedRes = await serverClient.get<IArticleResponse>(relatedUrl);
+  const relatedRes = await serverClient.get<ArticleResponse>(relatedUrl);
   const related = relatedRes.data.contents;
 
   const formattedDate = article.publishedAt

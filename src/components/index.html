@@ -1,0 +1,100 @@
+my-app/
+├── app/                         # Route-based UI (Next.js App Router)
+│   ├── layout.tsx              # Layout tổng (Header, Footer, Navigation)
+│   ├── page.tsx                # Home page
+│   ├── news/
+│   │   ├── page.tsx            # Trang danh sách tin tức
+│   │   ├── _components/
+│   │   │   └── NewsList.tsx    # Hiển thị danh sách tin
+│   │   ├── _hooks/
+│   │   │   └── useNewsPage.ts  # Hook riêng cho trang này
+│   ├── news-category/
+│   │   ├── page.tsx
+│   │   ├── _components/
+│   │   │   ├── CategoryList.tsx
+│   │   │   └── Pagination.tsx
+│   │   ├── _hooks/
+│   │   │   └── useCategoryPage.ts
+│   ├── news/[id]/              # Trang chi tiết tin tức
+│   │   ├── page.tsx
+│   │   ├── _components/
+│   │   │   └── NewsDetail.tsx
+│   │   └── _hooks/
+│   │       └── useNewsDetailPage.ts
+│   ├── product/
+│   │   ├── page.tsx
+│   │   ├── _components/
+│   │   │   ├── ProductGrid.tsx
+│   │   │   └── Pagination.tsx
+│   │   ├── _hooks/
+│   │   │   └── useProductPage.ts
+│   ├── product-category/
+│   │   ├── page.tsx
+│   │   ├── _components/
+│   │   │   └── CategoryFilter.tsx
+│   │   ├── _hooks/
+│   │   │   └── useProductCategoryPage.ts
+│   ├── product/[id]/           # Trang chi tiết sản phẩm
+│   │   ├── page.tsx
+│   │   ├── _components/
+│   │   │   └── ProductDetail.tsx
+│   │   └── _hooks/
+│   │       └── useProductDetailPage.ts
+│   ├── cart/
+│   │   ├── page.tsx
+│   │   ├── _components/
+│   │   │   └── CartView.tsx
+│   │   └── _hooks/
+│   │       └── useCartPage.ts
+│   ├── payment/
+│   │   ├── page.tsx
+│   │   ├── _components/
+│   │   │   └── PaymentForm.tsx
+│   │   └── _hooks/
+│   │       └── usePaymentPage.ts
+│
+├── src/
+│   ├── features/               # Business logic theo domain
+│   │   ├── news/
+│   │   │   ├── components/
+│   │   │   │   ├── NewsCard.tsx       # Dùng lại ở nhiều nơi
+│   │   │   │   └── NewsBadge.tsx
+│   │   │   ├── hooks/
+│   │   │   │   ├── useNews.ts
+│   │   │   │   └── useNewsSearch.ts
+│   │   │   ├── types/
+│   │   │   │   └── news.types.ts
+│   │   │   ├── utils/
+│   │   │   │   └── formatNews.ts
+│   │   │   ├── api.ts
+│   │   │   └── index.ts
+│   │   ├── product/
+│   │   │   ├── components/
+│   │   │   │   ├── ProductCard.tsx
+│   │   │   │   └── ProductRating.tsx
+│   │   │   ├── hooks/
+│   │   │   ├── types/
+│   │   │   ├── utils/
+│   │   │   ├── api.ts
+│   │   │   └── index.ts
+│   │   ├── cart/
+│   │   │   ├── components/
+│   │   │   │   ├── CartItem.tsx
+│   │   │   │   └── CartSummary.tsx
+│   │   │   ├── hooks/
+│   │   │   ├── types/
+│   │   │   ├── utils/
+│   │   │   ├── api.ts
+│   │   │   └── index.ts
+│   ├── shared/
+│   │   ├── components/
+│   │   │   ├── Header.tsx
+│   │   │   ├── Footer.tsx
+│   │   │   ├── Navigation.tsx
+│   │   ├── styles/
+│   │   │   └── globals.css
+│   │   ├── utils/
+│   │   │   ├── formatDate.ts
+│   │   │   ├── currency.ts
+│   │   └── lib/
+│   │       └── apiClient.ts

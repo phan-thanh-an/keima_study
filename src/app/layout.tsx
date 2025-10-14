@@ -1,7 +1,7 @@
-import type { Metadata } from "next";
+﻿import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
-import Header from "../components/App.Header";
-import Footer from "../components/App.Footer";
+import AppHeader from "@/components/ui/AppHeader";
+import AppFooter from "@/components/ui/AppFooter";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -27,9 +27,9 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body id="top" className={`${geistSans.variable} ${geistMono.variable}`}>
-        <Header />
+        <AppHeader />
         {children}
-        <Footer />
+        <AppFooter />
       </body>
     </html>
   );
